@@ -18,14 +18,14 @@ import 'package:flutter/material.dart';
 import 'package:fastutils/fastutils.dart';
 
 extension Paragraphs on Text {
-  Text h1({Color? color, bool? bold}) {
+  Text h1({Color? color, bool? bold, String? fontFamily}) {
     return Text(
       data!,
       overflow: overflow,
       style: TextStyle(
+        fontFamily: fontFamily,
         color: color,
         fontWeight: bold == true ? FontWeight.w700 : null,
-
         fontSize: switch (FastUtils().screenSize) {
           ScreenSize.small || ScreenSize.regular => 50,
           ScreenSize.large || ScreenSize.xlarge || ScreenSize.xxlarge => 55,
@@ -34,11 +34,12 @@ extension Paragraphs on Text {
     );
   }
 
-  Text h2({Color? color, bool? bold}) {
+  Text h2({Color? color, bool? bold, String? fontFamily}) {
     return Text(
       data!,
       overflow: overflow,
       style: TextStyle(
+        fontFamily: fontFamily,
         color: color,
         fontWeight: bold == true ? FontWeight.w700 : null,
         fontSize: switch (FastUtils().screenSize) {
@@ -49,11 +50,12 @@ extension Paragraphs on Text {
     );
   }
 
-  Text h3({Color? color, bool? bold}) {
+  Text h3({Color? color, bool? bold, String? fontFamily}) {
     return Text(
       data!,
       overflow: overflow,
       style: TextStyle(
+        fontFamily: fontFamily,
         color: color,
         fontWeight: bold == true ? FontWeight.w700 : null,
         fontSize: switch (FastUtils().screenSize) {
@@ -64,11 +66,12 @@ extension Paragraphs on Text {
     );
   }
 
-  Text h4({Color? color, bool? bold}) {
+  Text h4({Color? color, bool? bold, String? fontFamily}) {
     return Text(
       data!,
       overflow: overflow,
       style: TextStyle(
+        fontFamily: fontFamily,
         color: color,
         fontWeight: bold == true ? FontWeight.w600 : null,
         fontSize: switch (FastUtils().screenSize) {
@@ -79,11 +82,12 @@ extension Paragraphs on Text {
     );
   }
 
-  Text h5({Color? color, bool? bold}) {
+  Text h5({Color? color, bool? bold, String? fontFamily}) {
     return Text(
       data!,
       overflow: overflow,
       style: TextStyle(
+        fontFamily: fontFamily,
         color: color,
         fontWeight: bold == true ? FontWeight.w600 : null,
 
@@ -95,11 +99,12 @@ extension Paragraphs on Text {
     );
   }
 
-  Text h6({Color? color, bool? bold = false}) {
+  Text h6({Color? color, bool? bold = false, String? fontFamily}) {
     return Text(
       data!,
       overflow: overflow,
       style: TextStyle(
+        fontFamily: fontFamily,
         color: color,
         fontWeight: bold == true ? FontWeight.w600 : null,
 
@@ -111,11 +116,12 @@ extension Paragraphs on Text {
     );
   }
 
-  Text p({Color? color, bool? bold = false}) {
+  Text p({Color? color, bool? bold = false, String? fontFamily}) {
     return Text(
       data!,
       overflow: overflow,
       style: TextStyle(
+        fontFamily: fontFamily,
         color: color,
 
         fontWeight: bold! ? FontWeight.w600 : FontWeight.w500,
@@ -177,7 +183,8 @@ extension Constrained on AlertDialog {
         maxWidth: switch (FastUtils().screenSize) {
           ScreenSize.small || ScreenSize.regular => double.infinity,
           ScreenSize.large => MediaQuery.sizeOf(context).width * 0.60,
-          ScreenSize.xlarge || ScreenSize.xxlarge => MediaQuery.sizeOf(context).width * 0.30,
+          ScreenSize.xlarge ||
+          ScreenSize.xxlarge => MediaQuery.sizeOf(context).width * 0.30,
         },
       ),
       title: title,
@@ -219,7 +226,10 @@ extension OffsetJSON on Offset {
 
   /// Loads the json parsed data
   static Offset fromJSON(Map<String, dynamic> data) {
-    return Offset((data["dx"] as num).toDouble(), (data["dy"] as num).toDouble());
+    return Offset(
+      (data["dx"] as num).toDouble(),
+      (data["dy"] as num).toDouble(),
+    );
   }
 }
 
