@@ -18,14 +18,16 @@ import 'package:flutter/material.dart';
 import 'package:fastutils/fastutils.dart';
 
 extension Paragraphs on Text {
-  Text h1({Color? color, bool? bold, String? fontFamily}) {
+  Text h1({Color? color, bool? bold = true, String? fontFamily}) {
     return Text(
       data!,
       overflow: overflow,
       style: TextStyle(
         fontFamily: FastUtils().fastUtilsOptions.headerFontFamily ?? fontFamily,
         color: color,
-        fontWeight: bold == true ? FontWeight.w700 : null,
+        fontWeight: bold!
+            ? FastUtils().fastUtilsOptions.strongHeaderBoldWeight
+            : null,
         fontSize: switch (FastUtils().screenSize) {
           ScreenSize.small || ScreenSize.regular => 50,
           ScreenSize.large || ScreenSize.xlarge || ScreenSize.xxlarge => 55,
@@ -34,14 +36,16 @@ extension Paragraphs on Text {
     );
   }
 
-  Text h2({Color? color, bool? bold, String? fontFamily}) {
+  Text h2({Color? color, bool? bold = true , String? fontFamily}) {
     return Text(
       data!,
       overflow: overflow,
       style: TextStyle(
         fontFamily: FastUtils().fastUtilsOptions.headerFontFamily ?? fontFamily,
         color: color,
-        fontWeight: bold == true ? FontWeight.w700 : null,
+        fontWeight: bold!
+            ? FastUtils().fastUtilsOptions.strongHeaderBoldWeight
+            : null,
         fontSize: switch (FastUtils().screenSize) {
           ScreenSize.small || ScreenSize.regular => 45,
           ScreenSize.large || ScreenSize.xlarge || ScreenSize.xxlarge => 45,
@@ -50,14 +54,16 @@ extension Paragraphs on Text {
     );
   }
 
-  Text h3({Color? color, bool? bold, String? fontFamily}) {
+  Text h3({Color? color, bool? bold = true, String? fontFamily}) {
     return Text(
       data!,
       overflow: overflow,
       style: TextStyle(
         fontFamily: FastUtils().fastUtilsOptions.headerFontFamily ?? fontFamily,
         color: color,
-        fontWeight: bold == true ? FontWeight.w700 : null,
+        fontWeight: bold!
+            ? FastUtils().fastUtilsOptions.strongHeaderBoldWeight
+            : null,
         fontSize: switch (FastUtils().screenSize) {
           ScreenSize.small || ScreenSize.regular => 40,
           ScreenSize.large || ScreenSize.xlarge || ScreenSize.xxlarge => 35,
@@ -66,14 +72,16 @@ extension Paragraphs on Text {
     );
   }
 
-  Text h4({Color? color, bool? bold, String? fontFamily}) {
+  Text h4({Color? color, bool? bold = true, String? fontFamily}) {
     return Text(
       data!,
       overflow: overflow,
       style: TextStyle(
         fontFamily: FastUtils().fastUtilsOptions.headerFontFamily ?? fontFamily,
         color: color,
-        fontWeight: bold == true ? FontWeight.w600 : null,
+        fontWeight: bold!
+            ? FastUtils().fastUtilsOptions.softHeaderBoldWeight
+            : null,
         fontSize: switch (FastUtils().screenSize) {
           ScreenSize.small || ScreenSize.regular => 35,
           ScreenSize.large || ScreenSize.xlarge || ScreenSize.xxlarge => 30,
@@ -82,14 +90,16 @@ extension Paragraphs on Text {
     );
   }
 
-  Text h5({Color? color, bool? bold, String? fontFamily}) {
+  Text h5({Color? color, bool? bold = true, String? fontFamily}) {
     return Text(
       data!,
       overflow: overflow,
       style: TextStyle(
         fontFamily: FastUtils().fastUtilsOptions.headerFontFamily ?? fontFamily,
         color: color,
-        fontWeight: bold == true ? FontWeight.w600 : null,
+        fontWeight: bold!
+            ? FastUtils().fastUtilsOptions.softHeaderBoldWeight
+            : null,
 
         fontSize: switch (FastUtils().screenSize) {
           ScreenSize.small || ScreenSize.regular => 30,
@@ -99,14 +109,16 @@ extension Paragraphs on Text {
     );
   }
 
-  Text h6({Color? color, bool? bold = false, String? fontFamily}) {
+  Text h6({Color? color, bool? bold = true, String? fontFamily}) {
     return Text(
       data!,
       overflow: overflow,
       style: TextStyle(
         fontFamily: FastUtils().fastUtilsOptions.headerFontFamily ?? fontFamily,
         color: color,
-        fontWeight: bold == true ? FontWeight.w600 : null,
+        fontWeight: bold!
+            ? FastUtils().fastUtilsOptions.softHeaderBoldWeight
+            : null,
 
         fontSize: switch (FastUtils().screenSize) {
           ScreenSize.small || ScreenSize.regular => 25,
@@ -124,7 +136,9 @@ extension Paragraphs on Text {
         fontFamily: fontFamily,
         color: color,
 
-        fontWeight: bold! ? FontWeight.w600 : FontWeight.w500,
+        fontWeight: bold!
+            ? FastUtils().fastUtilsOptions.paragraphBoldWeight
+            : FontWeight.w500,
         fontSize: switch (FastUtils().screenSize) {
           ScreenSize.small || ScreenSize.regular => 20,
           ScreenSize.large || ScreenSize.xlarge || ScreenSize.xxlarge => 20,

@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:fastutils/fastutils.dart';
 
 class FastUtilsOptions {
@@ -7,6 +9,19 @@ class FastUtilsOptions {
   /// calling .h1-6(...)
   String? headerFontFamily;
 
+  /// Determines strong headers bold weight.
+  /// This weight will be shown if the text is marked as `bold`.
+  /// Strong headers: h1, h2, h3.
+  FontWeight? strongHeaderBoldWeight;
+
+  /// Determines soft headers bold weight.
+  /// This weight will be shown if the text is marked as `bold`.
+  /// Soft headers: h4, h5, h6.
+  FontWeight? softHeaderBoldWeight;
+
+  /// Determines paragraph's default weight when `bold` is true.
+  FontWeight? paragraphBoldWeight;
+
   /// Determines if device locale should be used.
   /// This only affects some features, such as human-readable id.
   /// If the locale language is not included, will fallback to `en`.
@@ -15,7 +30,13 @@ class FastUtilsOptions {
   bool? useLocale;
 
   /// FastUtils options constructor
-  FastUtilsOptions({this.headerFontFamily, this.useLocale = false});
+  FastUtilsOptions({
+    this.headerFontFamily,
+    this.strongHeaderBoldWeight = FontWeight.w900,
+    this.softHeaderBoldWeight = FontWeight.w700,
+    this.paragraphBoldWeight = FontWeight.w600,
+    this.useLocale = false,
+  });
 }
 
 class WebInitializationOptions {
