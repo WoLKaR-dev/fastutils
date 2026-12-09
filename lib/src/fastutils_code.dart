@@ -39,28 +39,21 @@ String generateId({int amount = 15}) {
 
 /// Returns a human-readable id
 ///
-/// [locale] as the locale code. If not available, default locale is "en".
-///
 /// Returns generated ID
-String generateHumanReadableId({String? locale = "en"}) {
+String generateHumanReadableId() {
   String id = "";
 
   for (int i = 0; i <= 2; i++) {
     // get pool names
-    Map<String, List<String>> pool = (Map.from(switch (i) {
+    List<String> pool = (switch (i) {
       0 => adjectives,
       1 => nouns,
       2 => verbs,
       _ => adjectives,
-    }));
-
-    // select values from local
-    List<String> names = (pool[(locale!.toLowerCase())] != null
-        ? pool[(locale.toLowerCase())]
-        : pool["en"])!;
+    });
 
     // pick a random name
-    final pickedName = names[Random.secure().nextInt(names.length)];
+    final pickedName = pool[Random.secure().nextInt(pool.length)];
 
     // add to id
     id = "$id$pickedName";
@@ -136,9 +129,9 @@ double guessLightnessValue(HSLColor originalColor, double targetLuminance) {
 ///
 /// Returns a list of colors, where index `0` is the base color and `1` its shadow version.
 List<Color> getLuminanceColorVariants(
-    Color baseColor, {
-      double? targetLuminance = 0.15,
-    }) {
+  Color baseColor, {
+  double? targetLuminance = 0.15,
+}) {
   final lightnessToRemove = guessLightnessValue(
     HSLColor.fromColor(baseColor),
     targetLuminance!,

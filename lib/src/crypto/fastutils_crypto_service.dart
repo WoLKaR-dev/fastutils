@@ -45,7 +45,9 @@ class FastUtilsCryptoService {
   //============== Methods
   //==============
 
-  /// Encrypts content. This is only available on Android.
+  /// Encrypts a given data.
+  ///
+  /// **NOTE**: Only available on Android.
   ///
   /// - [appName] as the app name
   /// - [data] as the content of the file
@@ -96,7 +98,9 @@ class FastUtilsCryptoService {
     }
   }
 
-  /// Decrypts file content. This is only available on Android.
+  /// Decrypts a given content.
+  ///
+  /// **NOTE**: This is only available on Android.
   ///
   /// - [appName] as the app name
   /// - [data] as the content of the file
@@ -147,7 +151,9 @@ class FastUtilsCryptoService {
     }
   }
 
-  /// Determines if a String is encrypted. This is only available on Android.
+  /// Determines if a content is encrypted.
+  ///
+  /// **NOTE:** This is only available on Android.
   ///
   /// - [content] as the content to check
   ///
@@ -189,7 +195,8 @@ class FastUtilsCryptoService {
   }
 
   /// Checks if a SharedPreference key exists.
-  /// This is only available on Android.
+  ///
+  /// **NOTE**: This is only available on Android.
   ///
   /// - [appName] as the appName
   /// - [key] as the key to check
@@ -224,8 +231,9 @@ class FastUtilsCryptoService {
     }
   }
 
-  /// Gets a SharedPreference value linked to a key after decryption.
-  /// This is only available on Android.
+  /// Gets a SharedPreference value linked to a key and decodes it.
+  ///
+  /// **NOTE**: This is only available on Android.
   ///
   /// - [appName] as the appName
   /// - [key] as the key to check
@@ -262,8 +270,9 @@ class FastUtilsCryptoService {
     }
   }
 
-  /// Writes an encrypted shared preferences value.
-  /// This is only available on Android.
+  /// Writes a value into shared preferences after encryption.
+  ///
+  /// **NOTE**: This is only available on Android.
   ///
   /// - [appName] as the appName
   /// - [key] as the key to write
@@ -306,7 +315,8 @@ class FastUtilsCryptoService {
   }
 
   /// Removes a shared preference value.
-  /// This is only available on Android.
+  ///
+  /// **NOTE**: This is only available on Android.
   ///
   /// - [appName] as the appName
   /// - [key] as the key to remove

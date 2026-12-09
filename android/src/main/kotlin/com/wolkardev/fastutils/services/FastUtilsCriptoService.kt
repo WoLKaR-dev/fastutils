@@ -37,7 +37,10 @@ class FastUtilsCriptoService {
     val transform = "AES/GCM/NoPadding"
 
     /**
-     * Get or create a secret key
+     * Obtains or creates a secret key securely.
+     * If the key **does not exist**, a secret key will be **created and returned**.
+     * If the key **already exists**, secret key will be **returned**.
+     *
      * @param appName the name of the application
      * @return javax.crypto.SecretKey
      */
@@ -68,7 +71,7 @@ class FastUtilsCriptoService {
     }
 
     /**
-     * Encrypt a file
+     * Encrypts a given content.
      * @param appName the name of the application
      * @param fileArray the file to encrypt
      * @return ByteArray
@@ -85,7 +88,7 @@ class FastUtilsCriptoService {
     }
 
     /**
-     * Decrypt a file
+     * Decrypts a given content
      * @param appName the name of the application
      * @param encryptedFileArray the file to decrypt
      * @return ByteArray
@@ -103,7 +106,7 @@ class FastUtilsCriptoService {
     }
 
     /**
-     * Check whether a shared preference key exists
+     * Checks if a shared preferences key exists.
      * @param context the context
      * @param appName the name of the application
      * @param key the key to check
@@ -116,7 +119,7 @@ class FastUtilsCriptoService {
     }
 
     /**
-     * Get the value of a shared preference key and decrypts if needed.
+     * Gets and decrypts the value of a shared preferences key.
      * @param context the context
      * @param appName the name of the application
      * @param key the key to get the value of
@@ -131,7 +134,7 @@ class FastUtilsCriptoService {
     }
 
     /**
-     * Save a value to a shared preference key and encrypts if needed.
+     * Saves and encrypts a value to a shared preferences key.
      * @param context the context
      * @param appName the name of the application
      * @param key the key to save the value to
@@ -157,7 +160,7 @@ class FastUtilsCriptoService {
     }
 
     /**
-     * Remove a value from a shared preference key.
+     * Removes a value from a shared preferences key.
      *  @param context the context
      *  @param appName the name of the application
      *  @param key the key to remove the value from

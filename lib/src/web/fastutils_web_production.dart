@@ -38,6 +38,9 @@ class FastUtilsWeb {
   /// Indexed DataBase
   web.IDBDatabase? indexedDB;
 
+  /// Initialization options
+  WebInitializationOptions initializationOptions = WebInitializationOptions();
+
   /// Storage Mode
   final Set<WebPersistenceMode> _persistenceModes = {};
 
@@ -68,17 +71,16 @@ class FastUtilsWeb {
   /// Returns `true` if directory was created, otherwise `false`.
   Future<bool> initWebDirectories(
     List<WebPersistenceMode> modes, {
-    bool? persistentHandle = false,
+    WebInitializationOptions? options,
   }) async {
     // Define initializations
+    initializationOptions = options ?? initializationOptions;
     final List<bool> initializations = [];
     for (final mode in modes) {
       final res = switch (mode) {
         WebPersistenceMode.localStorage => initLocalStorage(),
         WebPersistenceMode.indexedDB => await initIndexedDB(),
-        WebPersistenceMode.fileSystemAccessApi => await initFileSystemAccessApi(
-          persistentHandle!,
-        ),
+        WebPersistenceMode.fileSystemAccessApi => initFileSystemAccessApi(),
       };
       initializations.add(res);
     }
@@ -435,51 +437,100 @@ class FastUtilsWeb {
 
   /// Initializes fileSystemAccessApi.
   ///
-  /// - [usePersistence] should equal to true if you want not to select folder manually
-  /// each time the app starts. Note that enabling this option will enable
-  /// [WebPersistenceMode.indexedDB] to save handler between sessions.
-  ///
   /// Returns `true` if the initialization was successful, `false` otherwise.
-  Future<bool> initFileSystemAccessApi(bool usePersistence) async {
+  bool initFileSystemAccessApi() {
     try {
-      // If initted, confirm
-      if (isModeInitted(WebPersistenceMode.fileSystemAccessApi)) return true;
-
-      // Init IndexedDB if userPersistence
-      if (usePersistence) {
-        final indexedDbInitted = await initIndexedDB();
-        if (!indexedDbInitted) throw Exception("IndexedDB not initialized. ");
-        Object? obtainedHandle = await readIndexedKey('handle');
-        if (!obtainedHandle.isA<web.FileSystemDirectoryHandle>()) handle = null;
-        handle = obtainedHandle as web.FileSystemDirectoryHandle;
-      }
-
-      // Init FSAA
-      final dirHandle = handle ?? await _jsShowDirectoryPicker();
-      if (dirHandle == null) {
-        throw Exception(
-          ' [FastUtilsWeb / initFileSystemAccessApi]: An error ocurred',
-        );
-      }
-
-      // Asign handle
-      handle = dirHandle;
-
-      // Save handle
-      if (usePersistence) {
-        final indexedDbInitted = await initIndexedDB();
-        if (!indexedDbInitted) throw Exception("IndexedDB not initialized. ");
-        writeIndexedKey('handle', handle!);
-      }
-
-      // Mark as completed
+      // Mark as initted
       _persistenceModes.add(WebPersistenceMode.fileSystemAccessApi);
+
       return true;
     } catch (e) {
       DebugService().addMessage(
         '[FastUtilsWeb / initFileSystemAccessApi]: An error ocurred'
         ' initializing fileSystemAccessApi',
         DebugMessageType.error,
+      );
+      return false;
+    }
+  }
+
+  /// Activates fileSystemAccesApi.
+  ///
+  /// Returns `true` if activated, or `false` otherwise.
+  Future<bool> activateFileSystemAccessApi() async {
+    try {
+      // cancel if not initted.
+      if (!inittedModes.contains(WebPersistenceMode.fileSystemAccessApi)) {
+        throw Exception('FileSystemAccessApi is not initialized.');
+      }
+
+      // if persistence is enabled, check for handle.
+      if (initializationOptions.persistenceMode == true) {
+        await initIndexedDB();
+        final obtainedHandle = await readIndexedKey('handle');
+        print(obtainedHandle);
+        if (obtainedHandle != null) {
+          handle = obtainedHandle as web.FileSystemDirectoryHandle;
+        }
+      }
+
+      // Else, ask for handle
+      if (handle == null) {
+        final pickedDirectory = await _jsShowDirectoryPicker();
+
+        if (pickedDirectory == null) {
+          throw Exception('Not supported or directory was not picked');
+        } else {
+          handle = pickedDirectory;
+
+        }
+      }
+
+      if (initializationOptions.persistenceMode == true && handle != null) {
+        await writeIndexedKey('handle', handle!);
+      }
+
+      return handle != null;
+    } catch (e, st) {
+      DebugService().addMessage(
+        '[ FastUtilsWeb / activateFileSystemAccessApi] An error ocurred activating the service: $e',
+        DebugMessageType.error,
+        stackTrace: st,
+      );
+      return false;
+    }
+  }
+
+  /// Allows to change to another directory. Data will not be copied.
+  ///
+  /// Returns `true` if the directory change was successful, `false` otherwise.
+  Future<bool> changeSavingDirectory() async {
+    try {
+      if (!inittedModes.contains(WebPersistenceMode.fileSystemAccessApi)) {
+        throw Exception(
+          'Data saving mode [WebPersistenceMode.fileSystemAccessApi '
+          'should be initted in order to use this method',
+        );
+      }
+
+      // Determines if we should save handle.
+      final saveHandle = initializationOptions.persistenceMode!;
+
+      // Pick directory handle
+      final newDir = await _jsShowDirectoryPicker();
+
+      if (newDir == null) {
+        throw Exception('Picked directory is null, or an error ocurred');
+      } else {
+        handle = newDir;
+        saveHandle ? writeIndexedKey('handle', handle!) : null;
+        return true;
+      }
+    } catch (e, st) {
+      DebugService().addMessage(
+        '[ FastUtilsWeb / changeSavingDirectory] An error ocurred changing dir: $e',
+        DebugMessageType.error,
+        stackTrace: st,
       );
       return false;
     }

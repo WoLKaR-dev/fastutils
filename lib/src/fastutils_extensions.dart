@@ -23,7 +23,7 @@ extension Paragraphs on Text {
       data!,
       overflow: overflow,
       style: TextStyle(
-        fontFamily: fontFamily,
+        fontFamily: FastUtils().fastUtilsOptions.headerFontFamily ?? fontFamily,
         color: color,
         fontWeight: bold == true ? FontWeight.w700 : null,
         fontSize: switch (FastUtils().screenSize) {
@@ -39,7 +39,7 @@ extension Paragraphs on Text {
       data!,
       overflow: overflow,
       style: TextStyle(
-        fontFamily: fontFamily,
+        fontFamily: FastUtils().fastUtilsOptions.headerFontFamily ?? fontFamily,
         color: color,
         fontWeight: bold == true ? FontWeight.w700 : null,
         fontSize: switch (FastUtils().screenSize) {
@@ -55,7 +55,7 @@ extension Paragraphs on Text {
       data!,
       overflow: overflow,
       style: TextStyle(
-        fontFamily: fontFamily,
+        fontFamily: FastUtils().fastUtilsOptions.headerFontFamily ?? fontFamily,
         color: color,
         fontWeight: bold == true ? FontWeight.w700 : null,
         fontSize: switch (FastUtils().screenSize) {
@@ -71,7 +71,7 @@ extension Paragraphs on Text {
       data!,
       overflow: overflow,
       style: TextStyle(
-        fontFamily: fontFamily,
+        fontFamily: FastUtils().fastUtilsOptions.headerFontFamily ?? fontFamily,
         color: color,
         fontWeight: bold == true ? FontWeight.w600 : null,
         fontSize: switch (FastUtils().screenSize) {
@@ -87,7 +87,7 @@ extension Paragraphs on Text {
       data!,
       overflow: overflow,
       style: TextStyle(
-        fontFamily: fontFamily,
+        fontFamily: FastUtils().fastUtilsOptions.headerFontFamily ?? fontFamily,
         color: color,
         fontWeight: bold == true ? FontWeight.w600 : null,
 
@@ -104,7 +104,7 @@ extension Paragraphs on Text {
       data!,
       overflow: overflow,
       style: TextStyle(
-        fontFamily: fontFamily,
+        fontFamily: FastUtils().fastUtilsOptions.headerFontFamily ?? fontFamily,
         color: color,
         fontWeight: bold == true ? FontWeight.w600 : null,
 

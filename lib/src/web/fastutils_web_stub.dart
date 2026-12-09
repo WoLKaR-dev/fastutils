@@ -17,6 +17,8 @@
 
 import 'dart:async';
 
+import 'package:fastutils/fastutils.dart';
+
 /// Stub of `FastUtilsWeb`.
 ///
 /// Provides the same public API as the original class, but without
@@ -72,7 +74,7 @@ class FastUtilsWeb {
   /// Returns `true` if directory was created, otherwise `false`.
   Future<bool> initWebDirectories(
     List<Object> modes, {
-    bool? persistentHandle = false,
+    WebInitializationOptions? options,
   }) async => false;
 
   /// Checks if a [WebPersistenceMode] is currently enabled
@@ -170,6 +172,16 @@ class FastUtilsWeb {
   ///
   /// Returns `true` if the initialization was successful, `false` otherwise.
   Future<bool> initFileSystemAccessApi(bool usePersistence) async => false;
+
+  /// Activates fileSystemAccesApi.
+  ///
+  /// Returns `true` if activated, or `false` otherwise.
+  Future<bool> activateFileSystemAccessApi() async => false;
+
+  /// Allows to change to another directory. Data will not be copied.
+  ///
+  /// Returns `true` if the directory change was successful, `false` otherwise.
+  Future<bool> changeSavingDirectory() async => false;
 
   /// Checks if a file exists in a handler.
   ///

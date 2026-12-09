@@ -23,7 +23,12 @@ export 'src/fastutils_debug.dart';
 export 'src/web/fastutils_web.dart';
 export 'src/crypto/fastutils_crypto_service.dart';
 export 'src/fastutils_interfaces.dart';
+export 'src/options/fastutils_options.dart';
+
 import 'dart:io';
+import 'package:fastutils/src/fastutils_utils.dart';
+import 'package:fastutils/src/fastutils_vars.dart';
+import 'package:fastutils/src/options/fastutils_options.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'src/fastutils_enums.dart';
@@ -42,6 +47,9 @@ class FastUtils {
 
   /// Color pallete de dispositivo
   late ColorScheme _colorPalette;
+
+  /// FastUtils options
+  FastUtilsOptions _fastUtilsOptions = FastUtilsOptions();
 
   /// App name
   late String _appName;
@@ -113,12 +121,21 @@ class FastUtils {
   ///   ...
   /// }
   /// ```
-  void initFastUtils(BuildContext context, String appName) {
+  Future<void> initFastUtils(
+    BuildContext context,
+    String appName, {
+    FastUtilsOptions? options,
+  }) async {
+    // set options
+    _fastUtilsOptions = options ?? _fastUtilsOptions;
+
+    // start fastutils
     _theme = Theme.of(context);
     _colorPalette = _theme.colorScheme;
     _appName = appName;
     _initDevice();
     _initScreenSize(context);
+    await _initializeDependencies(context);
   }
 
   /// Inicializa el tipo de dispositivo de la app
@@ -157,6 +174,19 @@ class FastUtils {
     }
   }
 
+  /// Initializes dependencies
+  ///
+  /// - [context] as the context to use
+  Future<void> _initializeDependencies(BuildContext context) async {
+    bool useLocale = _fastUtilsOptions.useLocale!;
+    Locale locale = Localizations.localeOf(context);
+    final langCode = locale.languageCode;
+    final words = await loadUniqueWords(useLocale ? langCode : 'en');
+    adjectives = words['adjectives'] ?? [];
+    nouns = words['nouns'] ?? [];
+    verbs = words['verbs'] ?? [];
+  }
+
   //==============
   //============== Getters
   //==============
@@ -175,4 +205,7 @@ class FastUtils {
 
   /// Temas de la app
   ThemeData get theme => _theme;
+
+  /// FastUtils Options
+  FastUtilsOptions get fastUtilsOptions => _fastUtilsOptions;
 }

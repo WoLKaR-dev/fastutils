@@ -15,6 +15,7 @@
 // along with this program. If not, see https://www.gnu.org/licenses/.
 
 import 'dart:io';
+import 'package:flutter/cupertino.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:fastutils/fastutils.dart';
 
@@ -27,6 +28,7 @@ abstract class DataServiceInterface {
   //============== Web Methods
   //==============
 
+  @protected
   /// Intializes web directories.
   /// NOTE: This method can be overriden with your own implementation.
   ///
@@ -38,6 +40,25 @@ abstract class DataServiceInterface {
     return result;
   }
 
+  /// Activates web directories if needed.
+  /// NOTE: This method can be overriden with your own implementation.
+  ///
+  /// Returns `true` if the activation was successful, or `false` otherwise.
+  Future<bool> activateWebDirectories() async {
+    final activateResult = FastUtilsWeb().activateFileSystemAccessApi();
+    return activateResult;
+  }
+
+  /// Allows to change selected web directory
+  /// NOTE: This method can be overriden with your own implementation.
+  ///
+  /// Returns `true` if successfully changed or `false` otherwise
+  Future<bool> changeWebDirectory() async {
+    final changeResult = FastUtilsWeb().changeSavingDirectory();
+    return changeResult;
+  }
+
+  @protected
   /// Writes web files.
   /// NOTE: This method can ve overriden with your own implementation.
   ///
@@ -58,6 +79,7 @@ abstract class DataServiceInterface {
     return result;
   }
 
+  @protected
   /// Reads web files
   /// NOTE: this method can be overriden with your own implementation.
   ///
@@ -71,6 +93,7 @@ abstract class DataServiceInterface {
     return result ?? "";
   }
 
+  @protected
   /// Removes web files
   /// NOTE: this method can be overriden with your own implementation.
   ///
@@ -83,6 +106,7 @@ abstract class DataServiceInterface {
     return result;
   }
 
+  @protected
   /// Searches web files
   /// NOTE: this method can be overriden with your own implementation.
   ///
@@ -265,10 +289,7 @@ abstract class DataServiceInterface {
   /// - [ext] as the file extension. Defaults to 'json'.
   ///
   /// Returns `true` if deleted successfully, `false` otherwise.
-  Future<bool> deleteFile(
-    String name, {
-    String? ext = 'json',
-  }) async {
+  Future<bool> deleteFile(String name, {String? ext = 'json'}) async {
     try {
       // Reject operation if path is null.
       if (_path == null) throw Exception('Path was null. ');
@@ -407,7 +428,7 @@ abstract class AppDataServiceInterface {
   ///
   /// Example:
   /// ```
-  /// final secretKey = await getOrCreateSecretKey('my_secret_key');
+  /// final secretKey = await AppDataService().getOrCreateSecretKey('my_secret_key');
   /// ```
   Future<String?> getOrCreateSecretKey(String alias) async {
     if (FastUtils().device != Device.android) return null;
@@ -445,7 +466,7 @@ abstract class AppDataServiceInterface {
   ///
   /// Example:
   /// ```
-  /// final result = await removeSecretKey('my_secret_key');
+  /// final result = await AppDataService().removeSecretKey('my_secret_key');
   /// if (result) {
   ///    print('Secret key removed successfully');
   ///  } else {

@@ -11,15 +11,13 @@ It provides a set of utility functions that reduce the need to write boilerplate
 
 # Installation
 
-FastUtils is not available via `pub.dev` you must add it manually pasting
+FastUtils is not available via `pub.dev` you must add it manually pasting the following code in `pubspec.yaml`.
 
 ```yaml
 fastutils:
   git:
     url: https://github.com/wolkar-dev/fastutils
 ```
-
-in your `pubspec.yaml` file.
 
 # Initialization
 
@@ -68,9 +66,9 @@ class _MainAppPageState extends State<MainAppPage> {
   Future<void> initialize() async {
     await Future.delayed(Duration.zero); // this is mandatory. 
 
-    if (mounted) FastUtils().initFastUtils(context, "appName");
+    if (mounted) await FastUtils().initFastUtils(context, "appName");
     // Important: appName must be constant over app versions. Otherwise, 
-    // data could be lost. 
+    // data will be lost. 
   }
 
   @override
@@ -96,7 +94,10 @@ class _MainAppPageState extends State<MainAppPage> {
 
 ## Saving data with FastUtils
 
-FastUtils allows you to save data easily with just a few lines of code. Here's an example:
+FastUtils allows you to save data on almost all platforms with a few lines of code. You will need to extend two abstract
+classes: `DataServiceInterface`, and `AppDataServiceInterface`. Both should be extended with a singleton design.
+
+Here is an example:
 
 ```dart
 // data_service.dart
@@ -112,64 +113,110 @@ class DataService extends DataServiceInterface {
 
   /// Factory constructor
   factory DataService() => _instance;
-
 }
 
 // appdata_service.dart
 class AppDataService extends AppDataServiceInterface {
-  // You must implement here: 
-
-  /// Singleton main instance
-  static final AppDataService _instance =
-  AppDataService._internal();
-
-  /// Private internal constructor
-  AppDataService._internal();
-
-  /// Factory constructor
-  factory AppDataService() => _instance;
-
-  /// Loads user data, using readFile
-  @override
-  Future<bool> loadData() async {
-    // other code
-  }
-
-  /// Saves user data, using saveFile
-  @override
-  Future<bool> saveData() async {
-    // other code
-  }
-
-// You can implement those methods using DataService methods: 
-// Future<bool> saveData() async {
-//   return DataService.writeFile(// other code); 
-// }
+  ...
 }
 ```
 
-You can take a look at `DataServiceInterface` and at `AppDataServiceInterface` to see available methods.
+Some methods here can be overriden to meet your needs. There are some methods that are mandatory to override.
+Here you have a table with all required information.
 
-If you want to use `DataService`, remember to execute `DataService().initDirectories(// other code)` in app initialization:
+| Method to override | Abstract class            | What it should do                |
+|--------------------|---------------------------|----------------------------------|
+| `loadData`         | `AppDataServiceInterface` | Read data files and inject data. |
+| `saveData`         | `AppDataServiceInterface` | Get all app data and save it.    | 
+
+Keep in mind that you can use `DataService`'s methods to code `loadData` and `saveData`.
+Here you have a table with all available methods to use:
+
+**General usage**:
+
+| Method            | Description                                                               |
+|-------------------|---------------------------------------------------------------------------|
+| `initDirectories` | Initializes app directories for `web`, `android`, `linux`, and `windows`. |
+| `writeFile`       | Writes a given content into a file.                                       |
+| `readFile`        | Reads a previously saved content.                                         |
+| `searchFile`      | Checks if a file exists.                                                  |
+| `deleteFile`      | Removes an existing file.                                                 |
+
+**Web-only methods**: These methods can be *overriden*, but should not be called directly.
+
+| Method                 | Description                                                        |
+|------------------------|--------------------------------------------------------------------|
+| `initWebDirectory`     | Initializes web directories.                                       |
+| `activateWebDirectory` | Activates web directories. Call only if using FileSystemAccessApi. |
+| `changeWebDirectory`   | Changes a web directory. Call only if using FileSystemAccessApi.   |
+| `writeWebFile`         | Writes content to a file or key.                                   |
+| `readWebFile`          | Reads content associated to a file or key.                         |
+| `deleteWebFile`        | Deletes data associated to a file or key.                          |
+| `searchWebFile`        | Checks if a given file name or key exists.                         |
+
+If you want to use `DataService`, remember to execute `DataService().initDirectories(...)` in app
+initialization:
+
+> **Important note when working with FileSystemAccessApi**
+>
+> Web browsers blocks access by default without user interaction. To use this feature, you will need to execute first
+> `initWebDirectory` using FileSystemAccessApi mode, and then make the user interact with the page to call
+> `activateWebDirectory`. If a folder was picked before and `initWebDirectory` was initialized using `persistence`, the
+> access will be instant. Otherwise, a directory picker will be shown.
 
 ```dart
-// other codeFuture<void> initialize() async {
-await Future.delay(Duration.none); // Must be included
-if (mounted) FastUtils().initFastUtils(context, 'test_app');
-await DataService().initDirectories(FastUtils().appName);
+// other code
+Future<void> initialize() async {
+  await Future.delay(Duration.none); // Must be included
+
+  if (mounted) await FastUtils().initFastUtils(context, 'test_app');
+
+  await DataService().initDirectories(FastUtils().appName);
+
+  // Here you can load data
+  await AppDataService().loadData();
 }
 // other code
 ```
+
+## Keeping data secure
+
+> **Under Devlopment**
+>
+> This feature is only available on **Android**. Other platforms will be added eventually.
+
+FastUtils includes a singleton to help encrypt data on **Android**. This singleton is called
+`FastUtilsCryptoService`. Here you have singleton methods.
+
+| Method                         | Description                                                 |
+|--------------------------------|-------------------------------------------------------------|
+| `encryptContent`               | Encrypts securely the given data.                           |
+| `decryptContent`               | Decrypts securely the given data.                           |
+| `isEncrypted`                  | Determines if content is encrypted.                         |
+| `existsSharedPreferencesKey`   | Determines if a shared preferences key exists.              |
+| `getSharedPreferencesValue`    | Gets the encrypted shared preferences value and decodes it. |
+| `putSharedPreferencesValue`    | Encodes a content and writes it to shared preferences.      |
+| `removeSharedPreferencesValue` | Removes a given key from shared preferences.                |
+
+By default, all data saved on **Android** will be encrypted.
 
 ### Securing databases with FastUtils on Android
-You can encrypt your Android Drift databases with FastUtils using `AppDataService`: 
+
+There are several other ways to encrypt data. For instance, `Drift` needs a secret key to encrypt data manually.
+FastUtils helps to manage those secret keys and keep them encrypted and secure. Let's create a secret key to encrypt
+some files with `AppDataService`:
+
 ```dart
-// other code
-await secretKey = await getOrCreateSecretKey('mi_key_alias');
-if (secretKey != null){
-// Use this secret key to encrypt database. The secret key is securely stored.
-}
-// other code
+// import fastutils here
+final secretKey = await
+AppDataService
+().getOrCreateSecretKey
+("my_secret_key
+"
+);
+// use here secret key
+// you can remove also the created secret key
+await AppDataService().removeSecretKey('my_secret_key'); 
 ```
 
 
